@@ -1,0 +1,616 @@
+/* Enhanced Sidebar.css with modern notification system */
+
+.anml-sidebar {
+  background: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%);
+  color: white;
+  height: 100vh;
+  width: 380px;
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+  transition: width 0.3s ease-in-out, transform 0.3s ease-in-out;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.anml-sidebar-closed {
+  width: 100px;
+}
+
+.anml-sidebar-header {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  min-height: 100px;
+}
+
+.anml-sidebar-open .anml-sidebar-header {
+  justify-content: space-between;
+}
+
+.anml-sidebar-closed .anml-sidebar-header {
+  justify-content: center;
+  padding: 20px 15px;
+}
+
+.header-logo-container {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 15px;
+  
+}
+
+.header-logo {
+  margin-top: 5px;
+  width: 55px;
+  height: 55px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.logo-text-app {
+  flex: 1;
+}
+.line {
+  width: 100%;
+  height: 3px;
+  background-color: #cc0000; /* example color */
+  margin: 10px 0;
+  border-radius: 3px;
+}
+
+
+.logo-title-app {
+  margin: 0;
+  font-size: 35px;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  color: #fffdfd;
+  line-height: 1.2;
+}
+
+.logo-subtitle-app {
+  margin: -5px 0 0 0;
+  font-size: 9.8px;
+  font-weight: 500;
+  font-family: 'Montserrat', sans-serif;
+  color: #fffdfd;
+  line-height: 1;
+}
+
+.anml-toggle-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 5px;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.anml-toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.anml-menu {
+  padding: 0 10px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.anml-menu::-webkit-scrollbar {
+  width: 1px;
+  background-color: #ffffff;
+}
+
+.anml-menu::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #0CCDFB, #2581C3);
+  border-radius: 5px;
+}
+
+.anml-menu::-webkit-scrollbar-track {
+  background: linear-gradient(135deg, #0CCDFB, #2581C3);
+}
+
+.anml-menu-title {
+  font-weight: 400;
+  margin: 20px 0px 10px 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+}
+
+.anml-menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 5px 0;
+}
+
+.anml-menu-item {
+  margin: 1px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.anml-menu-link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: white;
+  text-decoration: none;
+  padding: 15px 60px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.anml-sidebar-closed .anml-menu-link {
+  justify-content: center;
+  padding: 23px;
+}
+
+.anml-menu-link:hover,
+.anml-menu-link:focus,
+.anml-menu-link:active,
+.antml-menu-link:visited {
+  color: white;
+  text-decoration: none;
+  outline: none;
+}
+
+.anml-menu-icon {
+  font-size: 20px;
+  min-width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.anml-menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateX(5px);
+}
+
+
+.anml-menu-item.anml-active {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.15) 100%);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.anml-menu-item.anml-active::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 30px;
+  background: none;
+  border-radius: 2px 0 0 2px;
+}
+
+.anml-menu-item.anml-active .anml-menu-link {
+  font-weight: 800;
+  color: #ffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.anml-menu-item.anml-active .anml-menu-icon {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.antml-menu-item.anml-active:hover {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.2) 100%);
+  transform: translateX(3px);
+}
+
+.anml-sidebar-closed .anml-menu-item.anml-active:hover {
+  transform: translateX(0);
+}
+
+.anml-sidebar-closed .anml-menu-item {
+  position: relative;
+  border: none;
+}
+
+.anml-sidebar-closed .anml-menu-item:hover::after {
+  content: attr(title);
+  position: absolute;
+  left: 70px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.anml-sidebar-closed span {
+  display: none;
+}
+
+.anml-sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: auto;
+}
+
+.logout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.anml-sidebar-closed .logout-button {
+  padding: 12px;
+}
+
+.logout-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.logout-icon {
+  font-size: 18px;
+}
+
+/* =========================
+   Responsive / Mobile Styles
+   ========================= */
+
+/* Mobile header (hamburger + logo + titles) */
+.anml-mobile-header {
+  display: none;
+}
+
+.anml-mobile-toggle {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.anml-mobile-toggle:focus {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.anml-mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.anml-mobile-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.anml-mobile-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.anml-mobile-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.anml-mobile-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 9px;
+  color: #e5e7eb;
+  text-transform: uppercase;
+}
+
+/* Small laptop / large tablet */
+@media (max-width: 1024px) {
+  .anml-sidebar {
+    width: 320px;
+  }
+
+  .anml-sidebar-closed {
+    width: 90px;
+  }
+
+  .logo-title-app {
+    font-size: 28px;
+  }
+
+  .anml-menu-link {
+    padding: 14px 30px;
+    font-size: 15px;
+  }
+}
+
+/* Tablet and below: top mobile header + slide-out drawer sidebar */
+@media (max-width: 768px) {
+  .anml-mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    padding: 0 12px;
+    background: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%);
+    z-index: 1100;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  .anml-sidebar {
+    position: fixed;
+    top: 60px; /* below mobile header */
+    left: 0;
+    height: calc(100vh - 60px);
+    width: 300px;
+    z-index: 1050;
+    transform: translateX(-100%);
+  }
+
+  .anml-sidebar-open {
+    transform: translateX(0);
+  }
+
+  .anml-sidebar-closed {
+    width: 300px; /* keep full width, but keep it hidden off-screen */
+  }
+
+  .anml-menu {
+    padding: 0 6px;
+  }
+
+  .anml-menu-link {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+
+  .logo-title-app {
+    font-size: 24px;
+  }
+
+  .logo-subtitle-app {
+    font-size: 9px;
+  }
+}
+
+/* Mobile phone 480px */
+@media (max-width: 480px) {
+  .anml-sidebar {
+    width: 240px;
+  }
+
+  .anml-sidebar-closed {
+    width: 240px;
+  }
+
+  .header-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .logo-title-app {
+    font-size: 22px;
+  }
+
+  .anml-menu-link {
+    padding: 15px 20px;
+    font-size: 12px;
+  }
+
+  .logout-button {
+    padding: 10px 15px;
+    font-size: 12px;
+    margin-bottom: 70px;
+  }
+
+  /* Remove extra header space so menu sits where logo used to be */
+  .anml-sidebar-header {
+    display: none;
+  }
+
+  /* Hide sidebar logo + text on phones (use mobile header instead) */
+  .anml-sidebar-header .header-logo-container {
+    display: none;
+  }
+  /* Position "Menu" title nicely under the mobile header */
+  .anml-menu-title {
+    margin-top: 25px;
+    margin-left: 8px;
+  }
+}
+
+/* iPhone ~375px width */
+@media (max-width: 375px) {
+  .anml-sidebar {
+    width: 220px;
+  }
+
+  .anml-sidebar-closed {
+    width: 220px;
+  }
+
+  .logo-title-app {
+    font-size: 20px;
+  }
+
+  .anml-menu-link {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+  .logout-button {
+    margin-bottom: 60px;
+  }
+}
+
+/* Enhanced Notification Badge Styles */
+.anml-notification-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+  color: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 6px;
+  border: 2px solid var(--sidebar-bg, #1a1a2e);
+  box-shadow: 0 2px 8px rgba(255, 68, 68, 0.4);
+  z-index: 10;
+  animation: notificationPulse 2s ease-in-out infinite;
+}
+
+/* Pulsing animation for new notifications */
+.anml-notification-pulse {
+  animation: notificationPulse 1.5s ease-in-out infinite,
+             notificationBounce 0.5s ease-out;
+}
+
+@keyframes notificationPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 2px 8px rgba(255, 68, 68, 0.4);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 2px 12px rgba(255, 68, 68, 0.6);
+  }
+}
+
+@keyframes notificationBounce {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Different colors for different notification types */
+.anml-notification-message {
+  background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+}
+
+.anml-notification-pet {
+  background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+}
+
+.anml-notification-appointment {
+  background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+}
+
+/* Icon pulse animation */
+.anml-message-icon-pulse {
+  animation: iconPulse 1.5s ease-in-out infinite;
+}
+
+.anml-pet-icon-pulse {
+  animation: iconPulse 1.5s ease-in-out infinite;
+}
+
+.anml-appointment-icon-pulse {
+  animation: iconPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 8px rgba(255, 68, 68, 0.6));
+  }
+}
+
+/* Menu item with notification */
+.anml-menu-item {
+  position: relative;
+}
+
+.anml-menu-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.anml-menu-icon {
+  position: relative;
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect for items with notifications */
+.anml-menu-item:hover .anml-notification-badge {
+  transform: scale(1.1);
+}
+
+/* Badge styling when sidebar is closed */
+.anml-sidebar-closed .anml-notification-badge {
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  font-size: 10px;
+  padding: 0 5px;
+}

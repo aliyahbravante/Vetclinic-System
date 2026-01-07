@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFID Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .connected { background-color: #d4edda; color: #155724; }
+        .disconnected { background-color: #f8d7da; color: #721c24; }
+        .error { background-color: #fff3cd; color: #856404; }
+        .log {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 10px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 RFID Detection Test</h1>
+        
+        <div id="status" class="status disconnected">
+            RFID Status: DISCONNECTED
+        </div>
+        
+        <div>
+            <button onclick="testConnection()">Test Connection</button>
+            <button onclick="clearLogs()">Clear Logs</button>
+            <button onclick="testAPI()">Test API</button>
+        </div>
+        
+        <h3>📋 Logs:</h3>
+        <div id="logs" class="log"></div>
+        
+        <h3>📡 Instructions:</h3>
+        <ol>
+            <li>Make sure ACR122U is connected via USB</li>
+            <li>Run: <code>node nfc-reader.cjs</code> in terminal</li>
+            <li>Run your PHP server on port 8000</li>
+            <li>Click "Test Connection" button</li>
+            <li>Place RFID card on ACR122U reader</li>
+            <li>Check logs for UID detection</li>
+        </ol>
+    </div>
+
+    <script>
+        let eventSource = null;
+        const statusDiv = document.getElementById('status');
+        const logsDiv = document.getElementById('logs');
+        
+        function log(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            logsDiv.innerHTML += `[${timestamp}] ${message}<br>`;
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+            console.log(message);
+        }
+        
+        function updateStatus(status, className) {
+            statusDiv.textContent = `RFID Status: ${status}`;
+            statusDiv.className = `status ${className}`;
+        }
+        
+        function testConnection() {
+            log('🔄 Testing SSE connection...');
+            
+            if (eventSource) {
+                eventSource.close();
+            }
+            
+            eventSource = new EventSource('http://localhost:5000/events');
+            
+            eventSource.onopen = () => {
+                log('✅ SSE connection opened successfully');
+                updateStatus('CONNECTED', 'connected');
+            };
+            
+            eventSource.onmessage = (event) => {
+                log(`📡 RFID Event received: ${event.data}`);
+                try {
+                    const { uid } = JSON.parse(event.data);
+                    log(`🔍 UID detected: ${uid}`);
+                    testAPI(uid);
+                } catch (err) {
+                    log(`❌ Error parsing event data: ${err.message}`);
+                }
+            };
+            
+            eventSource.onerror = (err) => {
+                log(`❌ SSE error: ${err.message || 'Connection failed'}`);
+                updateStatus('ERROR', 'error');
+            };
+        }
+        
+        async function testAPI(uid = 'TEST123') {
+            log(`🌐 Testing API with UID: ${uid}`);
+            try {
+                const response = await fetch(`http://localhost:8000/getPetByUid.php?uid=${uid}`);
+                const data = await response.json();
+                log(`📊 API Response: ${JSON.stringify(data, null, 2)}`);
+                
+                if (data.success) {
+                    log(`✅ Pet found: ${data.pet.petName}`);
+                } else {
+                    log(`⚠️ No pet found: ${data.message}`);
+                }
+            } catch (err) {
+                log(`❌ API Error: ${err.message}`);
+            }
+        }
+        
+        function clearLogs() {
+            logsDiv.innerHTML = '';
+        }
+        
+        // Auto-test connection on page load
+        window.onload = () => {
+            log('🚀 RFID Test Page loaded');
+            testConnection();
+        };
+        
+        // Cleanup on page unload
+        window.onbeforeunload = () => {
+            if (eventSource) {
+                eventSource.close();
+            }
+        };
+    </script>
+</body>
+</html>
